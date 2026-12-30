@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYDE – MakeYourDayEasier</title>
+<style>
+:root{--ink:#292238;--pink:#f27eae;--purple:#8067c9;--teal:#74cfc3;--yellow:#d7b56d;--paper:#fffaf6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper)}
+header{position:sticky;top:0;z-index:5;background:#fffdf9eF;backdrop-filter:blur(14px);border-bottom:1px solid #eee8f5}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:950;letter-spacing:-2px;font-size:30px;color:var(--purple)}.logo small{display:block;font-size:9px;letter-spacing:1.6px;color:var(--ink);font-weight:750;margin-top:-5px}
+nav{display:flex;gap:22px;align-items:center}nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.cart{border:0;background:var(--ink);color:white;border-radius:999px;padding:11px 17px;font-weight:800;cursor:pointer}
+.hero{max-width:1180px;margin:28px auto 0;padding:52px 24px 64px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;overflow:hidden}
+.tag{display:inline-block;background:#f2e8ef;color:#76518c;padding:8px 13px;border-radius:99px;font-size:12px;font-weight:850;letter-spacing:.5px}
+h1{font-size:clamp(43px,6vw,76px);line-height:.98;letter-spacing:-4px;margin:20px 0 16px}h1 span{color:var(--pink)}.hero p{font-size:17px;line-height:1.7;max-width:500px;color:#625d70}
+.primary,.secondary{display:inline-block;border:0;border-radius:999px;padding:14px 21px;font-weight:850;cursor:pointer;text-decoration:none}
+.primary{background:linear-gradient(100deg,#8067c9,#c16d9d);color:white;box-shadow:0 9px 22px #8067ee38}.secondary{background:white;color:var(--ink);border:1px solid #e8e1f1;margin-left:8px}
+.art{min-height:390px;border-radius:42px;background:linear-gradient(135deg,#f9dce8,#e8def8 52%,#d7f0e9);position:relative;display:grid;place-items:center;transform:rotate(1deg)}
+.blob{width:260px;height:260px;border-radius:42% 58% 55% 45%;background:linear-gradient(140deg,#f4a8c8,#9a86d8 65%,#79cfc2);display:grid;place-items:center;font-size:95px;box-shadow:0 25px 55px #6e55b944;animation:float 4s ease-in-out infinite}
+.sticker{position:absolute;background:white;border-radius:18px;padding:13px 17px;font-weight:900;box-shadow:0 10px 30px #43305b18}.s1{top:35px;left:25px;transform:rotate(-8deg)}.s2{bottom:38px;right:24px;transform:rotate(7deg)}
+@keyframes float{50%{transform:translateY(-13px) rotate(4deg)}}.section{max-width:1180px;margin:0 auto;padding:45px 22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.section h2{font-size:34px;letter-spacing:-1.5px;margin:0}.muted{color:#777184}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.chip{border:1px solid #e6deef;background:white;border-radius:99px;padding:9px 15px;font-weight:750;color:var(--ink);cursor:pointer}.chip.active{background:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:white;border:1px solid #f0eaf4;border-radius:24px;padding:12px;transition:.25s;position:relative}.card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #493b6812}
+.photo{height:190px;border-radius:17px;display:grid;place-items:center;font-size:65px;position:relative;overflow:hidden}.p1{background:linear-gradient(135deg,#ffe1e8,#ffd6b8)}.p2{background:linear-gradient(135deg,#d9f7f1,#c8e5ff)}.p3{background:linear-gradient(135deg,#e9dcff,#fbdcf2)}.p4{background:linear-gradient(135deg,#fff0bd,#ffdbd0)}
+.badge{position:absolute;top:10px;left:10px;background:white;padding:6px 9px;border-radius:99px;font-size:10px;font-weight:900}.card h3{margin:14px 4px 5px;font-size:16px}.desc{font-size:12px;color:#827b8e;margin:0 4px 12px}.price-row{display:flex;align-items:center;justify-content:space-between;margin:0 4px 4px}.price{font-weight:900;font-size:17px}.stock{font-size:11px;color:#238b78;font-weight:800}.stock.out{color:#d05a7c}.buy{width:100%;margin-top:12px;border:0;border-radius:13px;padding:12px;background:#eee9ff;color:#6248d7;font-weight:850;cursor:pointer}.buy:hover{background:#ded5ff}
+.info{background:linear-gradient(110deg,#f8e2e9,#eee8f7,#e0f1eb);border-radius:30px;padding:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.info div{background:#ffffffb8;border-radius:20px;padding:20px}.info strong{display:block;margin:10px 0 6px}.info span{font-size:27px}
+footer{background:var(--ink);color:white;padding:35px 22px;margin-top:45px}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center}.foot p{color:#c7c1d5;font-size:13px}
+.modal-bg{display:none;position:fixed;inset:0;background:#19132d99;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-bg.show{display:flex}.modal{background:white;border-radius:25px;padding:25px;max-width:430px;width:100%;box-shadow:0 25px 80px #17102b44}.modal h3{margin-top:0;font-size:24px}.modal input{width:100%;padding:13px;border:1px solid #ded7e9;border-radius:12px;margin:7px 0 12px;font:inherit}.modal .primary{width:100%;margin-top:8px}.close{float:right;border:0;background:#f3eff8;border-radius:50%;width:32px;height:32px;cursor:pointer}
+.notice{font-size:12px;color:#81798e;line-height:1.5;margin-top:14px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:white;padding:13px 19px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:35px}.art{min-height:300px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px}nav a{font-size:12px}.info{grid-template-columns:1fr}}
+@media(max-width:520px){.nav{padding:12px 15px}.logo{font-size:25px}nav a{display:none}.hero{padding:32px 18px 45px}h1{letter-spacing:-2.5px}.art{min-height:260px}.blob{width:190px;height:190px;font-size:70px}.section{padding:32px 15px}.grid{gap:10px}.photo{height:135px;font-size:48px}.card{padding:8px;border-radius:18px}.card h3{font-size:14px}.desc{font-size:11px}.price{font-size:15px}.buy{font-size:12px;padding:10px}.foot{display:block}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a href="#" class="logo" style="text-decoration:none">MYDE<small>MAKE YOUR DAY EASIER</small></a><nav><a href="#shop">Shop</a><a href="#how">Så fungerar det</a><a href="#contact">Kontakt</a></nav><button class="cart" onclick="showToast('Din varukorg är redo att kopplas till kassan.')">Varukorg <span id="count">0</span></button></div></header>
+<main>
+<section class="hero"><div><span class="tag">SMÅ SAKER. ENKLARE DAGAR.</span><h1>Make your day<br><span>a little brighter.</span></h1><p>Upptäck smarta och fina livsstilsprodukter som gör vardagen lite enklare, härligare och mer inspirerande. Välkommen till MYDE!</p><a class="primary" href="#shop">Utforska shoppen</a><a class="secondary" href="#how">Så funkar det</a></div><div class="art"><div class="sticker s1">GOOD VIBES ✨</div><div class="blob">🛍️</div><div class="sticker s2">MAKE IT EASY ♡</div></div></section>
+<section class="section" id="shop"><div class="section-head"><div><span class="tag">UTVALT FÖR DIG</span><h2>Hitta dina favoriter</h2><div class="muted">Smarta favoriter för hemmet, dig själv och vardagen.</div></div></div>
+<div class="filters"><button class="chip active" onclick="filter('Alla',this)">Alla</button><button class="chip" onclick="filter('Hem & vardag',this)">Hem & vardag</button><button class="chip" onclick="filter('Self-care',this)">Self-care</button><button class="chip" onclick="filter('Accessoarer',this)">Accessoarer</button></div>
+<div class="grid" id="products">
+<article class="card" data-cat="Hem & vardag"><div class="photo p1"><span class="badge">POPULÄR</span>🕯️</div><h3>Mysig stund – doftljus</h3><p class="desc">Skapa en lugn och härlig känsla hemma.</p><div class="price-row"><span class="price">149 kr</span><span class="stock">I lager</span></div><button class="buy" onclick="addCart('Mysig stund – doftljus')">Lägg i varukorg</button></article>
+<article class="card" data-cat="Self-care"><div class="photo p2">🧖‍♀️</div><h3>Self-care kit</h3><p class="desc">En liten påminnelse om att ta hand om dig.</p><div class="price-row"><span class="price">229 kr</span><span class="stock">I lager</span></div><button class="buy" onclick="addCart('Self-care kit')">Lägg i varukorg</button></article>
+<article class="card" data-cat="Accessoarer"><div class="photo p3"><span class="badge">MYDE FAVORIT</span>👜</div><h3>Everyday pouch</h3><p class="desc">Håll ordning på småsakerna med stil.</p><div class="price-row"><span class="price">119 kr</span><span class="stock">I lager</span></div><button class="buy" onclick="addCart('Everyday pouch')">Lägg i varukorg</button></article>
+<article class="card" data-cat="Hem & vardag"><div class="photo p4"><span class="badge">SLUTSÅLD</span>🥤</div><h3>Daily tumbler</h3><p class="desc">Din följeslagare för vatten och vardagsenergi.</p><div class="price-row"><span class="price">189 kr</span><span class="stock out">Tillfälligt slut</span></div><button class="buy" onclick="openModal('preorder')">Förboka / ställ dig i kö</button></article>
+</div></section>
+<section class="section" id="how"><div class="section-head"><div><span class="tag">ALLTID EN PLAN B</span><h2>Slutsåld? Ingen fara.</h2><p class="muted">Välj det alternativ som passar dig när en favorit är tillfälligt slut.</p></div></div><div class="info"><div><span>📦</span><strong>Förboka och säkra din</strong><p class="muted">Reservera en slutsåld produkt för nästa leverans. Vi kontaktar dig med bekräftelse och betalningsinformation.</p></div><div><span>🔔</span><strong>Ställ dig i kö</strong><p class="muted">Lämna din e-postadress så hör vi av oss när produkten finns i lager igen.</p></div><div><span>💜</span><strong>Enklare shopping</strong><p class="muted">Tydlig information, smidig mobilupplevelse och favoriter samlade på ett ställe.</p></div></div></section>
+</main>
+<footer id="contact"><div class="foot"><div><div class="logo" style="color:#c9baff">MYDE<small style="color:white">MAKE YOUR DAY EASIER</small></div><p>Små saker som gör dagen enklare.</p></div><div><strong>Kontakt</strong><p>Hej! Lägg in din företagsmejl och dina sociala medier här före lansering.</p></div><p>© 2026 MYDE. Alla rättigheter förbehållna.</p></div></footer>
+<div class="modal-bg" id="modal"><div class="modal"><button class="close" onclick="closeModal()">×</button><h3 id="modalTitle">Din MYDE-favorit</h3><p id="modalText" class="muted">Välj hur du vill gå vidare.</p><form onsubmit="submitForm(event)"><input id="customerName" placeholder="Ditt namn" required><input id="customerEmail" type="email" placeholder="Din e-postadress" required><button class="primary" type="submit" id="submitBtn">Skicka intresse</button></form><p class="notice">Detta är en demonstrationsfunktion. Ingen betalning eller riktig reservation genomförs på den här testsidan.</p></div></div>
+<div class="toast" id="toast"></div>
+<script>
+let cart=0,mode='queue';
+function addCart(name){cart++;document.getElementById('count').textContent=cart;showToast(name+' har lagts i varukorgen (demo).')}
+function filter(cat,btn){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(c=>c.style.display=(cat==='Alla'||c.dataset.cat===cat)?'':'none')}
+function openModal(which){mode=which;document.getElementById('modalTitle').textContent='Daily tumbler';document.getElementById('modalText').textContent='Välj förboka för nästa leverans eller ställ dig i kön för ett meddelande när produkten finns igen.';document.getElementById('submitBtn').textContent='Skicka min förfrågan';document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function submitForm(e){e.preventDefault();closeModal();showToast('Tack! Demoförfrågan är registrerad lokalt.')}
+function showToast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2600)}
+</script>
+</body></html>
